@@ -1,0 +1,56 @@
+/* Wohnwagen-Tour (wohnmobile.html#dethleffs): Dethleffs vorher/nachher, Alis Fotos 30.11.2026 */
+.ww{position:relative;overflow:hidden}
+.ww::before{content:"";position:absolute;inset:auto -20% -40% auto;width:70vw;height:70vw;border-radius:50%;background:radial-gradient(closest-side,rgba(63,224,229,.16),transparent);pointer-events:none}
+.ww-g{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:start}
+.ww-stage{position:relative;max-width:560px;width:100%}
+.ww-bf{display:none}
+.ww-bf.on{display:block;animation:wwIn .55s var(--ease) both}
+@keyframes wwIn{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+.ww .bf-stage{aspect-ratio:4/5;box-shadow:0 40px 80px -40px rgba(6,9,10,.55)}
+.ww-side{position:sticky;top:110px;min-width:0}
+.ww-prog{display:flex;align-items:center;gap:16px;margin:0 0 18px}
+.ww-prog p{margin:0;font:800 17px var(--disp);letter-spacing:-.01em;white-space:nowrap}
+.ww-bar{flex:1;height:8px;border-radius:99px;background:rgba(7,122,128,.12);overflow:hidden}
+.ww-bar i{display:block;height:100%;width:var(--p,0%);border-radius:inherit;background:linear-gradient(90deg,var(--teal-d),var(--aqua));transition:width .7s var(--ease)}
+.ww-g.fertig .ww-bar i{box-shadow:0 0 18px var(--aqua)}
+.ww-g.fertig .ww-prog p{color:var(--teal-d)}
+.ww-hint{display:none}
+.ww-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.ww-list button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:64px minmax(0,1fr) 28px;align-items:center;gap:14px;width:100%;padding:8px 14px 8px 8px;border-radius:16px;background:#fff;box-shadow:inset 0 0 0 1px var(--line);transition:box-shadow .25s,transform .25s var(--ease),background .25s}
+.ww-list button:hover{transform:translateX(4px)}
+.ww-list button:focus-visible{outline:3px solid var(--aqua);outline-offset:2px}
+.ww-list button[aria-pressed="true"]{box-shadow:inset 0 0 0 2px var(--aqua),0 18px 36px -24px rgba(7,122,128,.6)}
+.ww-list img{width:64px;height:80px;object-fit:cover;border-radius:10px;display:block;filter:saturate(.9)}
+.ww-l{min-width:0}
+.ww-l b{display:block;font:800 16px var(--disp);letter-spacing:-.01em}
+.ww-l span{display:block;color:var(--mute);font-size:14px;line-height:1.35;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.ww-ok{width:28px;height:28px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--line);position:relative;transition:background .3s,box-shadow .3s}
+.ww-ok::after{content:"";position:absolute;left:9px;top:6px;width:7px;height:12px;border:solid transparent;border-width:0 3px 3px 0;transform:rotate(45deg)}
+.ww-list li.done .ww-ok{background:var(--aqua);box-shadow:none;animation:wwPop .5s var(--ease)}
+.ww-list li.done .ww-ok::after{border-color:var(--ink)}
+.ww-list li.done img{filter:none}
+@keyframes wwPop{0%{transform:scale(.4)}60%{transform:scale(1.2)}100%{transform:scale(1)}}
+.ww-cta{margin-top:22px}
+.ww-done-msg{margin:14px 0 0;font-weight:700;color:var(--teal-d)}
+@media (max-width:900px){
+  .ww-g{grid-template-columns:minmax(0,1fr)}
+  .ww-stage{max-width:none}
+  .ww .bf-stage{aspect-ratio:4/4.6}
+  .ww-side{position:static}
+  .ww-hint{display:flex;align-items:center;gap:8px;margin:0 0 10px;color:var(--mute);font-size:13px}
+  .ww-hint .hand{width:18px;height:18px;fill:currentColor}
+  .ww-hint em{margin-left:auto;font-style:normal;font-weight:700;color:var(--teal-d)}
+  .ww-list{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 12px;margin:0 calc(-1 * var(--gut,20px));padding-left:var(--gut,20px);padding-right:var(--gut,20px);scrollbar-width:none}
+  .ww-list::-webkit-scrollbar{display:none}
+  .ww-list li{flex:0 0 auto;scroll-snap-align:start}
+  .ww-list button{grid-template-columns:1fr;gap:6px;width:108px;padding:6px;text-align:center;position:relative}
+  .ww-list button:hover{transform:none}
+  .ww-list img{width:96px;height:120px;margin:0 auto}
+  .ww-l span{display:none}
+  .ww-l b{font-size:14px}
+  .ww-ok{position:absolute;top:10px;right:10px;width:24px;height:24px;background:rgba(255,255,255,.85)}
+  .ww-ok::after{left:8px;top:5px;width:6px;height:11px}
+  .ww-cta .btn{flex:1 1 auto;justify-content:center}
+  .ww-prog p{font-size:15px}
+}
+@media (prefers-reduced-motion:reduce){.ww-bf.on{animation:none}}
